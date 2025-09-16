@@ -30,6 +30,19 @@ const RootLayout = async ({ children }: Readonly<{ children: React.ReactNode }>)
     },
   });
 
+
+    let students: StudentsInterface[];
+
+  // выполняется на сервере - загрузка групп
+  await queryClient.prefetchQuery({
+    queryKey: ['students'],
+    queryFn: async () => {
+      students = await getStudentsApi();
+      console.log('Students', students);
+      return students;
+    },
+  });
+
   const state = dehydrate(queryClient, { shouldDehydrateQuery: () => true });
 
   return (
